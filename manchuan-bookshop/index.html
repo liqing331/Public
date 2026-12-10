@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢船书店｜把日子读慢一点</title>
+<meta name="description" content="慢船书店是一家虚构的小书店。看看营业时间，挑一本书，体验只在当前浏览器保存邮箱的订阅演示。">
+<style>
+  :root { --paper: #f6f3e9; --ink: #243d33; --muted: #586359; --line: #c9cbbb; --white: #fffdf6; --serif: "Songti SC", "STSong", "SimSun", serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.8 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  a { color: inherit; text-underline-offset: 5px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #a14d2d; outline-offset: 5px; }
+  header, main, footer { width: min(1080px, calc(100% - 80px)); margin: 0 auto; }
+  h1, h2, h3, p { margin: 0; }
+  .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--ink); }
+  .wordmark { font: 600 20px/1.2 var(--serif); letter-spacing: .12em; }
+  .wordmark small { margin-left: 12px; font: 10px/1.4 system-ui, sans-serif; letter-spacing: .16em; }
+  .masthead nav { display: flex; gap: 28px; font-size: 13px; }
+  .masthead nav a { text-decoration: none; }
+  .masthead nav a:hover { text-decoration: underline; }
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 32px; padding: 72px 0 60px; }
+  .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 20px 0 24px; font: 500 clamp(64px, 8vw, 98px)/1.2 var(--serif); letter-spacing: .12em; }
+  h1 span { display: block; margin-top: 12px; font: 400 22px/1.6 var(--serif); letter-spacing: .12em; }
+  .intro { max-width: 29em; color: var(--muted); font-size: 15px; }
+  .hero-art { position: relative; min-width: 0; padding: 30px 20px; text-align: center; }
+  .hero-art svg { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto; }
+  .hero-art p { margin-top: 12px; font: 14px/1.8 var(--serif); letter-spacing: .24em; }
+  .fiction { padding-bottom: 22px; font-size: 11px; color: var(--muted); }
+  .hours { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-label { display: flex; align-items: baseline; gap: 16px; }
+  .index { font: italic 15px/1.4 Georgia, serif; color: var(--muted); }
+  h2 { font: 500 27px/1.5 var(--serif); letter-spacing: .06em; }
+  .hours-note { margin: 6px 0 0 34px; font-size: 13px; color: var(--muted); }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 20px; margin: 0; }
+  dt { font-size: 12px; color: var(--muted); }
+  dd { grid-row: 2; margin: 0; font: 18px/1.7 Georgia, var(--serif); white-space: nowrap; }
+  .reading { padding: 60px 0 64px; }
+  .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 32px; }
+  .section-heading > p { color: var(--muted); font-size: 13px; }
+  .books { display: grid; gap: 36px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .books li { min-width: 0; }
+  .book-cover { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; padding: 24px 24px 22px 30px; margin-bottom: 24px; border-left: 7px solid #00000016; color: #fffdf6; background: #355747; box-shadow: 4px 5px 0 #263d3210; }
+  .book-cover::after { content: ""; position: absolute; inset: 12px; border: 1px solid #ffffff42; pointer-events: none; }
+  .cover-label { font: 10px/1.5 Georgia, serif; letter-spacing: .12em; }
+  .cover-title { position: relative; z-index: 1; font: 400 36px/1.5 var(--serif); letter-spacing: .12em; }
+  .cover-author { font-size: 12px; letter-spacing: .08em; }
+  .cover-lake { background: #536661; }
+  .cover-city { background: #8a4e36; }
+  .cover-city .cover-title { font-size: 29px; }
+  .book-category { margin-bottom: 7px; font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+  h3 { margin-bottom: 4px; font: 500 21px/1.6 var(--serif); }
+  .author { margin-bottom: 13px; font-size: 12px; color: var(--muted); }
+  .book-copy { font-size: 14px; color: #47564a; }
+  .subscribe { display: grid; grid-template-columns: .9fr 1.1fr; gap: 54px; padding: 42px; border: 1px solid var(--line); background: var(--white); }
+  .subscribe h2 { margin-top: 12px; font-size: 30px; }
+  .letter-copy { max-width: 23em; margin-top: 16px; color: var(--muted); font-size: 14px; }
+  .letter-mark { margin-top: 26px; font: italic 20px/1.5 Georgia, var(--serif); color: #586359; }
+  .form-area { min-width: 0; }
+  label { display: inline-block; margin-bottom: 8px; font-size: 13px; }
+  .field { display: flex; flex-wrap: wrap; gap: 10px; }
+  input, button { min-height: 48px; padding: 11px 15px; border: 1px solid #7b8a7b; border-radius: 0; font: inherit; font-size: 14px; }
+  input { flex: 1 1 180px; width: 0; min-width: 0; color: var(--ink); background: var(--white); }
+  input::placeholder { color: #687268; opacity: 1; }
+  button { background: transparent; color: var(--ink); cursor: pointer; }
+  button:hover { background: #e8ece2; }
+  button[type="submit"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  button[type="submit"]:hover { background: #3d5848; }
+  #demo-notice { margin-top: 13px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+  #subscribe-message { min-height: 1.8em; margin: 12px 0; font-size: 13px; }
+  #subscribe-message[data-state="error"] { color: #9b2d25; }
+  #subscribe-message[data-state="success"] { color: #23603b; }
+  #subscribed { padding-top: 15px; border-top: 1px solid var(--line); font-size: 13px; }
+  #subscribed p { margin-bottom: 12px; }
+  #subscribed-emails { overflow-wrap: anywhere; }
+  #clear { min-height: 44px; padding: 6px 12px; font-size: 12px; }
+  footer { display: flex; justify-content: space-between; gap: 20px; padding: 32px 0; margin-top: 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  footer p:first-child { font-family: var(--serif); font-size: 14px; letter-spacing: .12em; }
+  @media (max-width: 760px) {
+    header, main, footer { width: calc(100% - 40px); }
+    .wordmark small { display: none; }
+    .masthead nav { gap: 18px; font-size: 12px; }
+    .hero { gap: 10px; padding: 44px 0 36px; }
+    h1 { font-size: 62px; }
+    h1 span { font-size: 18px; }
+    .hero-art { padding: 12px 0; }
+    .hero-art p { font-size: 11px; letter-spacing: .1em; }
+    .hours { grid-template-columns: 1fr; gap: 20px; }
+    .hours-note { margin-left: 33px; }
+    .books { gap: 22px; }
+    .book-cover { min-height: 220px; padding: 22px; }
+    .cover-title { font-size: 29px; }
+    .cover-city .cover-title { font-size: 25px; }
+    .subscribe { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
+    .letter-copy { max-width: none; }
+    .letter-mark { display: none; }
+  }
+  @media (max-width: 540px) {
+    .hero { grid-template-columns: 1fr; }
+    h1 { font-size: 72px; }
+    .hero-art { padding: 24px 0 0; }
+    .hero-art svg { max-width: 240px; }
+    .hero-art p { margin-top: 0; }
+    .fiction { padding-top: 16px; }
+    dl { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; }
+    dd { grid-row: auto; text-align: right; }
+    .section-heading { display: block; margin-bottom: 26px; }
+    .section-heading > p { margin: 8px 0 0 33px; }
+    .reading { padding: 38px 0; }
+    .books { grid-template-columns: 1fr; gap: 34px; }
+    .book-cover { min-height: 250px; max-width: 230px; margin: 0 auto 20px; }
+    .cover-title { font-size: 36px; }
+    .cover-city .cover-title { font-size: 29px; }
+    .books li + li { padding-top: 30px; border-top: 1px solid var(--line); }
+    .subscribe { padding: 24px 20px; }
+    .subscribe h2 { font-size: 27px; }
+    .field { flex-direction: column; }
+    input { flex: none; width: 100%; }
+    .field button { width: 100%; }
+    footer { flex-direction: column; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <p class="wordmark">慢船书店<small>MANCHUAN BOOKSHOP</small></p>
+    <nav aria-label="页面导航"><a href="#books-title">选书</a><a href="#hours-title">营业</a><a href="#subscribe-title">来信</a></nav>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">A little bookshop, a slower day.</p>
+      <h1>慢船<span>把日子读慢一点。</span></h1>
+      <p class="intro">一家不赶时间的小书店。选书不多，留了几把椅子。你可以带着好奇来，也可以什么都不想，坐下来，慢慢读。</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="183" cy="116" r="97" stroke="#c9cbbb"/>
+        <path d="M184 48V175M174 62L104 155H174V62ZM194 80L245 155H194V80Z" stroke="#355747" stroke-width="1.5"/>
+        <path d="M108 175H257L239 195H131L108 175Z" fill="#355747"/>
+        <path d="M73 208C101 201 118 215 145 208C173 201 190 215 218 208C245 201 262 215 290 208M99 223C119 218 131 228 152 223C173 218 185 228 206 223C227 218 239 228 260 223" stroke="#879685" stroke-linecap="round"/>
+      </svg>
+      <p>让一本书，带你慢慢走。</p>
+    </div>
+  </div>
+  <p class="fiction">虚构店铺 · 简介与营业时间仅作页面演示</p>
+</header>
+
+<main>
+  <section class="hours" aria-labelledby="hours-title">
+    <div><div class="section-label"><span class="index">01</span><h2 id="hours-title">留一点时间给书</h2></div><p class="hours-note">营业时间 · 不妨坐下来，多读几页。</p></div>
+    <dl>
+      <dt>周二至周五</dt><dd>11:00–20:00</dd>
+      <dt>周六、周日</dt><dd>10:00–21:00</dd>
+      <dt>周一</dt><dd>休息</dd>
+    </dl>
+  </section>
+
+  <section class="reading" aria-labelledby="books-title">
+    <div class="section-heading"><div class="section-label"><span class="index">02</span><h2 id="books-title">从这三本开始</h2></div><p>慢船选书 / 为不赶时间的阅读</p></div>
+    <ul class="books">
+      <li>
+        <div class="book-cover" aria-hidden="true"><span class="cover-label">READING NOTES / 01</span><span class="cover-title">边城</span><span class="cover-author">沈从文</span></div>
+        <p class="book-category">小说 · 山水之间</p>
+        <h3>《边城》</h3>
+        <p class="author">沈从文</p>
+        <p class="book-copy">湘西小城茶峒，摆渡的老人和孙女翠翠，以及一段没有说出口的感情。翻开它，听一听河水与人心的声音。</p>
+      </li>
+      <li>
+        <div class="book-cover cover-lake" aria-hidden="true"><span class="cover-label">READING NOTES / 02</span><span class="cover-title">瓦尔登湖</span><span class="cover-author">亨利·戴维·梭罗</span></div>
+        <p class="book-category">自然随笔 · 简单生活</p>
+        <h3>《瓦尔登湖》</h3>
+        <p class="author">亨利·戴维·梭罗</p>
+        <p class="book-copy">湖边的小屋，两年多的独居。梭罗记下劳作与四季，也反复追问：生活里，究竟什么值得留下？</p>
+      </li>
+      <li>
+        <div class="book-cover cover-city" aria-hidden="true"><span class="cover-label">READING NOTES / 03</span><span class="cover-title">看不见<br>的城市</span><span class="cover-author">伊塔洛·卡尔维诺</span></div>
+        <p class="book-category">想象之旅 · 城市与记忆</p>
+        <h3>《看不见的城市》</h3>
+        <p class="author">伊塔洛·卡尔维诺</p>
+        <p class="book-copy">马可·波罗向忽必烈讲述一座座想象中的城市。篇幅很短，余味很长，适合读一座，再停一会儿。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="subscribe" aria-labelledby="subscribe-title">
+    <div>
+      <p class="eyebrow">Letters from the bookshop</p>
+      <h2 id="subscribe-title">订阅书店来信<br>也给阅读留个位置</h2>
+      <p class="letter-copy">把邮箱留在这里，试试书店来信的登记方式。这是本地演示，暂时没有真正的来信寄出。</p>
+      <p class="letter-mark" aria-hidden="true">慢船，慢慢读。</p>
+    </div>
+    <div class="form-area">
+      <!-- 以下元素的 id 供脚本和测试使用，调整样式时请保留。输入框不设 name，脚本失效时邮箱也不会被带进网址 -->
+      <form id="subscribe-form" novalidate>
+        <p><label for="email">你的邮箱</label></p>
+        <div class="field">
+          <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com"
+                 aria-describedby="demo-notice subscribe-message">
+          <button type="submit">登记邮箱 <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="demo-notice">演示模式，邮箱仅保存在当前浏览器，不会发送邮件，也不会上传。</p>
+      </form>
+      <p id="subscribe-message" role="status"></p>
+      <div id="subscribed" hidden>
+        <p>已登记：<span id="subscribed-emails"></span></p>
+        <button id="clear" type="button">清除登记</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><p>慢船书店 · 把日子读慢一点</p><p>虚构店铺演示页面 · 愿你总有时间读书</p></footer>
+
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "manchuan-bookshop.subscribers";
+  var EMAIL = /^(?!\.)(?!.*\.\.)(?!.*\.@)[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/i;
+
+  var form = document.getElementById("subscribe-form");
+  var input = document.getElementById("email");
+  var message = document.getElementById("subscribe-message");
+  var subscribed = document.getElementById("subscribed");
+  var emailList = document.getElementById("subscribed-emails");
+  var clearButton = document.getElementById("clear");
+
+  // 浏览器禁用存储时，访问 localStorage 本身就会抛错，由调用方处理
+  function load() {
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return [];
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (error) {
+      return []; // 内容已损坏，按没有登记处理
+    }
+    return Array.isArray(data) ? data.filter(function (item) { return typeof item === "string"; }) : [];
+  }
+
+  function show(text, state) {
+    message.textContent = text;
+    message.dataset.state = state;
+  }
+
+  function render(emails) {
+    emailList.textContent = emails.join("、");
+    subscribed.hidden = emails.length === 0;
+  }
+
+  function rejectInput(text) {
+    show(text, "error");
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var email = input.value.trim();
+    if (!email) return rejectInput("请输入邮箱。");
+    if (email.length > 254 || !EMAIL.test(email)) {
+      return rejectInput("邮箱格式不正确，请检查后重试。");
+    }
+    input.removeAttribute("aria-invalid");
+
+    var emails;
+    try {
+      emails = load();
+      var exists = emails.some(function (item) { return item.toLowerCase() === email.toLowerCase(); });
+      if (exists) {
+        render(emails);
+        show("这个邮箱已经登记过了，无需重复登记。", "info");
+        return;
+      }
+      emails.push(email);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(emails));
+    } catch (error) {
+      show("登记失败：浏览器无法保存数据，请检查隐私设置或存储空间。", "error");
+      return;
+    }
+    render(emails);
+    input.value = "";
+    show("登记成功，邮箱已保存在当前浏览器。", "success");
+  });
+
+  clearButton.addEventListener("click", function () {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      show("清除失败：浏览器无法修改已保存的数据，请稍后重试。", "error");
+      return;
+    }
+    render([]);
+    show("已清除当前浏览器中的登记。", "success");
+    input.focus();
+  });
+
+  try {
+    render(load());
+  } catch (error) {
+    show("浏览器存储不可用，暂时无法登记邮箱。", "error");
+  }
+})();
+</script>
+</body>
+</html>
