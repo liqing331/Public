@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实用网站集合</title>
+<meta name="description" content="学习查询、办公效率、图片设计、生活工具四类实用网站，可搜索和筛选。">
+<style>
+  :root { --paper: #f4f2eb; --card: #fffef9; --ink: #252d2b; --muted: #62665f; --line: #d8dbd0; --accent: #a74326; --soft: #ebe9de; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font: 15px/1.75 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  header, main, footer { width: min(1120px, calc(100% - 80px)); margin: 0 auto; }
+  h1, h2, h3, p { margin: 0; }
+  header { padding-top: 27px; }
+  .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 23px; border-bottom: 1px solid var(--ink); }
+  .brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+  .brand-mark { width: 24px; height: 24px; background: var(--ink); box-shadow: inset -8px -8px 0 var(--paper); border: 2px solid var(--ink); }
+  .edition { color: var(--muted); font: 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .14em; }
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding: 34px 0 28px; }
+  .eyebrow { margin-bottom: 8px; color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .12em; }
+  h1 { font-size: clamp(28px, 3.8vw, 42px); line-height: 1.35; letter-spacing: -.04em; font-weight: 650; }
+  .intro-copy { max-width: 27em; padding-bottom: 3px; color: var(--muted); font-size: 13px; }
+  .search-panel { padding: 24px 28px 0; border: 1px solid var(--line); background: var(--card); }
+  label { display: block; margin-bottom: 10px; font-size: 12px; font-weight: 650; }
+  .search-field { position: relative; }
+  .search-field::before { content: ""; position: absolute; top: 18px; left: 17px; width: 13px; height: 13px; border: 1.6px solid var(--muted); border-radius: 50%; pointer-events: none; }
+  .search-field::after { content: ""; position: absolute; top: 31px; left: 30px; width: 6px; border-top: 1.6px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
+  input, button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 3px; font: inherit; }
+  input { width: 100%; min-height: 54px; padding-left: 44px; background: var(--paper); color: var(--ink); font-size: 16px; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  button { background: transparent; color: inherit; cursor: pointer; }
+  button:hover { background: var(--soft); }
+  button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 20px; }
+  .filters button { font-size: 12px; }
+  .status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 24px; color: var(--muted); font-size: 12px; }
+  #reset { min-height: 44px; padding: 7px 0 7px 16px; border: 0; text-decoration: underline; text-underline-offset: 4px; font-size: 12px; }
+  #reset:hover { background: transparent; color: var(--accent); }
+  #empty { padding: 36px 24px; margin-bottom: 32px; border: 1px dashed #9dA293; text-align: center; color: var(--muted); background: var(--card); }
+  section { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 30px; padding: 28px 0; border-top: 1px solid var(--line); }
+  h2 { padding-top: 3px; font-size: 18px; font-weight: 650; line-height: 1.5; letter-spacing: -.02em; }
+  h2::before { display: block; margin-bottom: 9px; color: var(--accent); font: 11px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .05em; }
+  #study-title::before { content: "01 / LEARN"; }
+  #office-title::before { content: "02 / WORK"; }
+  #design-title::before { content: "03 / CREATE"; }
+  #life-title::before { content: "04 / EVERYDAY"; }
+  .sites { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .sites li { min-width: 0; padding: 18px 19px 22px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); transition: border-color .15s, transform .15s; }
+  .sites li:hover, .sites li:focus-within { border-color: #9ba795; transform: translateY(-2px); }
+  h3 { margin-bottom: 8px; font-size: 16px; font-weight: 650; line-height: 1.4; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  h3 a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+  h3 a::after { content: "↗"; flex: none; color: var(--accent); font-size: 18px; font-weight: 400; }
+  .sites p { margin: 0; }
+  .sites li > p { color: var(--muted); font-size: 12px; line-height: 1.85; }
+  footer { display: flex; justify-content: space-between; gap: 28px; padding: 25px 0 30px; margin-top: 14px; border-top: 1px solid var(--ink); color: var(--muted); }
+  footer small { display: block; max-width: 42em; font-size: 11px; line-height: 1.9; }
+  .footer-brand { flex: none; font-size: 12px; color: var(--ink); font-weight: 650; }
+  @media (max-width: 1000px) {
+    header, main, footer { width: calc(100% - 48px); }
+    section { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
+    .sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sites li { padding: 16px 18px 20px; }
+  }
+  @media (max-width: 640px) {
+    header, main, footer { width: calc(100% - 36px); }
+    header { padding-top: 20px; }
+    .masthead { flex-wrap: wrap; gap: 10px 20px; padding-bottom: 17px; }
+    .edition { font-size: 9px; letter-spacing: .06em; }
+    .intro { display: block; padding: 27px 0 23px; }
+    .intro-copy { margin-top: 14px; max-width: 30em; }
+    .search-panel { padding: 18px 16px 0; }
+    .filters { gap: 6px; margin: 13px 0 16px; }
+    .filters button { padding: 7px 10px; }
+    .status { margin: 9px 0 17px; }
+    section { grid-template-columns: 1fr; gap: 17px; padding: 23px 0; }
+    h2 { display: flex; align-items: baseline; gap: 14px; font-size: 18px; }
+    h2::before { margin: 0; font-size: 10px; }
+    .sites { grid-template-columns: 1fr; gap: 10px; }
+    .sites li { padding: 12px 18px 18px; }
+    h3 { margin-bottom: 3px; font-size: 17px; }
+    .sites li > p { font-size: 13px; }
+    footer { display: block; padding: 21px 0 27px; }
+    .footer-brand { margin-bottom: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sites li { transition: none; } .sites li:hover, .sites li:focus-within { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <p class="brand"><span class="brand-mark" aria-hidden="true"></span>实用网站集合</p>
+    <p class="edition">A SMALL WEB DIRECTORY</p>
+  </div>
+  <div class="intro">
+    <div><p class="eyebrow">日常所需，顺手找到</p><h1>好用的工具，放在一起。</h1></div>
+    <p class="intro-copy">12 个网站，四种日常用途。查资料、做文档、修图片，或安排生活，从这里找到一个顺手的入口。</p>
+  </div>
+</header>
+
+<main>
+  <!-- 脚本和测试依赖 id、data-*、aria-pressed 和 hidden，调整样式时请保留 -->
+  <div class="search-panel" role="search">
+    <label for="search">搜索网站名称或用途</label>
+    <div class="search-field"><input id="search" type="search" autocomplete="off" placeholder="试试：翻译、PDF、地图"></div>
+    <div class="filters" role="group" aria-label="按分类筛选">
+      <button type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-filter="study" aria-pressed="false">学习查询</button>
+      <button type="button" data-filter="office" aria-pressed="false">办公效率</button>
+      <button type="button" data-filter="design" aria-pressed="false">图片设计</button>
+      <button type="button" data-filter="life" aria-pressed="false">生活工具</button>
+    </div>
+  </div>
+  <div class="status">
+    <p id="count" role="status">共 12 个网站</p>
+    <button id="reset" type="button">清空筛选</button>
+  </div>
+  <p id="empty" hidden>没有找到符合条件的网站。换个关键词，或清空筛选后再试。</p>
+
+  <section data-group="study" aria-labelledby="study-title">
+    <h2 id="study-title">学习查询</h2>
+    <ul class="sites">
+      <li data-site data-category="study" data-keywords="维基百科 查资料 知识 词条 encyclopedia">
+        <h3><a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a></h3>
+        <p>多语言在线百科，适合快速了解人物、事件和概念。</p>
+      </li>
+      <li data-site data-category="study" data-keywords="可汗学院 课程 网课 教育 自学 math course">
+        <h3><a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">Khan Academy</a></h3>
+        <p>提供数学、科学等学科的教学视频和练习。</p>
+      </li>
+      <li data-site data-category="study" data-keywords="计算器 数学 方程 公式 函数 calculator math">
+        <h3><a href="https://www.wolframalpha.com/" target="_blank" rel="noopener noreferrer">WolframAlpha</a></h3>
+        <p>输入算式或问题，查看计算结果、图表和数据。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section data-group="office" aria-labelledby="office-title">
+    <h2 id="office-title">办公效率</h2>
+    <ul class="sites">
+      <li data-site data-category="office" data-keywords="翻译 外语 英语 translate translator">
+        <h3><a href="https://www.deepl.com/translator" target="_blank" rel="noopener noreferrer">DeepL</a></h3>
+        <p>在多种语言之间翻译文字和文档。</p>
+      </li>
+      <li data-site data-category="office" data-keywords="文件 转换 合并 拆分 压缩 convert merge">
+        <h3><a href="https://www.ilovepdf.com/" target="_blank" rel="noopener noreferrer">iLovePDF</a></h3>
+        <p>合并、拆分、压缩 PDF，也能与 Word 等格式互相转换。</p>
+      </li>
+      <li data-site data-category="office" data-keywords="画图 作图 图表 diagrams flowchart">
+        <h3><a href="https://www.drawio.com/" target="_blank" rel="noopener noreferrer">draw.io</a></h3>
+        <p>绘制流程图、架构图和思维导图。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section data-group="design" aria-labelledby="design-title">
+    <h2 id="design-title">图片设计</h2>
+    <ul class="sites">
+      <li data-site data-category="design" data-keywords="修图 抠图 照片 photoshop ps photo editor">
+        <h3><a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer">Photopea</a></h3>
+        <p>在浏览器里编辑图片，可以打开 PSD 文件。</p>
+      </li>
+      <li data-site data-category="design" data-keywords="图片压缩 缩小 jpg compress image">
+        <h3><a href="https://tinypng.com/" target="_blank" rel="noopener noreferrer">TinyPNG</a></h3>
+        <p>压缩 PNG、JPEG、WebP 图片，减小文件体积。</p>
+      </li>
+      <li data-site data-category="design" data-keywords="画图 绘图 协作 whiteboard sketch">
+        <h3><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">Excalidraw</a></h3>
+        <p>手绘风格的在线白板，适合画草图和示意图。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section data-group="life" aria-labelledby="life-title">
+    <h2 id="life-title">生活工具</h2>
+    <ul class="sites">
+      <li data-site data-category="life" data-keywords="时差 日历 倒计时 时钟 timezone calendar clock">
+        <h3><a href="https://www.timeanddate.com/" target="_blank" rel="noopener noreferrer">timeanddate</a></h3>
+        <p>查询世界各地时间、换算时区、计算日期间隔。</p>
+      </li>
+      <li data-site data-category="life" data-keywords="导航 位置 出行 osm map">
+        <h3><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></h3>
+        <p>由志愿者共同编辑的世界地图，可以查找地点和路线。</p>
+      </li>
+      <li data-site data-category="life" data-keywords="气象 下雨 台风 温度 weather forecast">
+        <h3><a href="https://www.ventusky.com/" target="_blank" rel="noopener noreferrer">Ventusky</a></h3>
+        <p>用动态图层查看风、降雨、气温等天气预报。</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer><p class="footer-brand">实用网站集合 / 12 个日常入口</p><div><small>点击网站名称会在新窗口打开官网。费用、登录要求及地区可用性以各网站官网为准。</small><small>本页不需要账号，也不采集数据，搜索和筛选都在浏览器内完成。</small></div></footer>
+
+<script>
+(function () {
+  "use strict";
+  var search = document.getElementById("search");
+  var count = document.getElementById("count");
+  var empty = document.getElementById("empty");
+  var reset = document.getElementById("reset");
+  var buttons = Array.from(document.querySelectorAll("[data-filter]"));
+  var groups = Array.from(document.querySelectorAll("[data-group]"));
+  var category = "all";
+
+  var categoryNames = {};
+  buttons.forEach(function (button) { categoryNames[button.dataset.filter] = button.textContent; });
+
+  // 可搜索的内容：名称、用途说明、补充关键词和分类名
+  var sites = Array.from(document.querySelectorAll("[data-site]")).map(function (el) {
+    var text = [el.textContent, el.dataset.keywords, categoryNames[el.dataset.category]].join(" ");
+    return { el: el, category: el.dataset.category, text: text.toLowerCase() };
+  });
+
+  function update() {
+    // 多个关键词用空格分开，需全部命中
+    var words = search.value.trim().toLowerCase().split(/\s+/);
+    var visible = {};
+    var total = 0;
+
+    sites.forEach(function (site) {
+      var match = (category === "all" || site.category === category) &&
+        words.every(function (word) { return site.text.includes(word); });
+      site.el.hidden = !match;
+      if (match) {
+        visible[site.category] = true;
+        total += 1;
+      }
+    });
+    groups.forEach(function (group) { group.hidden = !visible[group.dataset.group]; });
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+    });
+
+    var filtered = category !== "all" || search.value.trim() !== "";
+    count.textContent = filtered ? "找到 " + total + " 个网站" : "共 " + total + " 个网站";
+    empty.hidden = total !== 0;
+  }
+
+  search.addEventListener("input", update);
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      category = button.dataset.filter;
+      update();
+    });
+  });
+  reset.addEventListener("click", function () {
+    search.value = "";
+    category = "all";
+    update();
+    search.focus();
+  });
+
+  // 浏览器后退或刷新时可能保留搜索词，先同步一次
+  update();
+})();
+</script>
+</body>
+</html>
