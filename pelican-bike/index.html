@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鹈鹕骑自行车</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9ad9f2; }
+  #scene {
+    position: fixed; inset: 0; display: block; width: 100%; height: 100%;
+    background: linear-gradient(#58bdea 0%, #a9e1f5 45%, #fdf0cf 80%);
+  }
+  #toggle {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    min-width: 76px; min-height: 44px; padding: 0 18px;
+    border: 0; border-radius: 22px;
+    background: #23414f; color: #fff;
+    font: 600 16px/1 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    cursor: pointer; touch-action: manipulation;
+  }
+  #toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- 坐标约定：y=0 是车轮着地点，向上为负；x=0 是画面中央。viewBox 由脚本按屏幕比例设置 -->
+<svg id="scene" viewBox="-560 -426 1120 520" role="img" aria-label="一只戴头盔的卡通鹈鹕骑着红色自行车向右前进">
+  <defs>
+    <!-- 每个背景图块宽 1200，左右边缘相接，可无缝循环 -->
+    <g id="tile-clouds" fill="#fff">
+      <g opacity=".92">
+        <ellipse cx="170" cy="-345" rx="62" ry="20"/><circle cx="150" cy="-360" r="25"/><circle cx="186" cy="-366" r="31"/>
+      </g>
+      <g opacity=".8">
+        <ellipse cx="620" cy="-285" rx="48" ry="15"/><circle cx="606" cy="-297" r="19"/><circle cx="634" cy="-301" r="23"/>
+      </g>
+      <g opacity=".92">
+        <ellipse cx="985" cy="-375" rx="66" ry="20"/><circle cx="960" cy="-390" r="25"/><circle cx="1000" cy="-397" r="33"/>
+      </g>
+      <g opacity=".85">
+        <ellipse cx="380" cy="-560" rx="70" ry="22"/><circle cx="356" cy="-577" r="27"/><circle cx="396" cy="-584" r="34"/>
+        <ellipse cx="850" cy="-660" rx="56" ry="18"/><circle cx="834" cy="-674" r="23"/><circle cx="866" cy="-679" r="28"/>
+      </g>
+    </g>
+    <path id="tile-far" fill="#8fc7c4"
+      d="M0 -40 V-150 C100 -150 150 -235 270 -235 S440 -140 560 -140 S740 -260 880 -260 S1090 -150 1200 -150 V-40 Z"/>
+    <path id="tile-near" fill="#79b86f"
+      d="M0 -40 V-100 C120 -100 170 -165 310 -165 S520 -90 640 -90 S830 -175 960 -175 S1110 -100 1200 -100 V-40 Z"/>
+    <g id="tree">
+      <rect x="-6" y="-62" width="12" height="62" rx="4" fill="#8a5a3b"/>
+      <circle cy="-88" r="34" fill="#3f9155"/><circle cx="-21" cy="-70" r="23" fill="#3f9155"/>
+      <circle cx="21" cy="-70" r="23" fill="#388249"/><circle cx="-9" cy="-97" r="15" fill="#5bab6b"/>
+    </g>
+    <g id="tile-trees">
+      <use href="#tree" transform="translate(110 -46)"/>
+      <use href="#tree" transform="translate(330 -50) scale(.75)"/>
+      <use href="#tree" transform="translate(560 -46) scale(1.15)"/>
+      <use href="#tree" transform="translate(800 -50) scale(.8)"/>
+      <use href="#tree" transform="translate(890 -46)"/>
+      <use href="#tree" transform="translate(1090 -50) scale(.7)"/>
+    </g>
+    <g id="tile-road" fill="#fff3c9">
+      <rect x="40" y="16" width="90" height="6" rx="3"/><rect x="240" y="16" width="90" height="6" rx="3"/>
+      <rect x="440" y="16" width="90" height="6" rx="3"/><rect x="640" y="16" width="90" height="6" rx="3"/>
+      <rect x="840" y="16" width="90" height="6" rx="3"/><rect x="1040" y="16" width="90" height="6" rx="3"/>
+    </g>
+    <g id="flower">
+      <path d="M0 0V-15" stroke="#3d8a45" stroke-width="3"/>
+      <g fill="currentColor"><circle cx="-5" cy="-17" r="5"/><circle cx="5" cy="-17" r="5"/><circle cy="-22" r="5"/><circle cy="-12" r="5"/></g>
+      <circle cy="-17" r="3.5" fill="#ffd34e"/>
+    </g>
+    <g id="tile-front">
+      <use href="#flower" x="70" y="76" color="#fff"/>
+      <use href="#flower" x="215" y="88" color="#ff8fa3"/>
+      <use href="#flower" x="400" y="74" color="#fff"/>
+      <use href="#flower" x="590" y="86" color="#c79bf2"/>
+      <use href="#flower" x="760" y="76" color="#ff8fa3"/>
+      <use href="#flower" x="940" y="88" color="#fff"/>
+      <use href="#flower" x="1120" y="78" color="#c79bf2"/>
+      <use href="#flower" x="130" y="165" color="#ff8fa3"/>
+      <use href="#flower" x="480" y="200" color="#fff"/>
+      <use href="#flower" x="830" y="170" color="#c79bf2"/>
+      <use href="#flower" x="1050" y="225" color="#ff8fa3"/>
+    </g>
+    <g id="wheel">
+      <circle r="66" fill="none" stroke="#2d3438" stroke-width="8"/>
+      <circle r="59" fill="none" stroke="#cfd8dc" stroke-width="4"/>
+      <path stroke="#9aa7ad" stroke-width="2"
+        d="M-58 0H58M0 -58V58M-41 -41L41 41M-41 41L41 -41M-53.6 -22.2L53.6 22.2M-53.6 22.2L53.6 -22.2M-22.2 -53.6L22.2 53.6M-22.2 53.6L22.2 -53.6"/>
+      <!-- 反光片，让旋转更明显 -->
+      <rect x="-8" y="-48" width="16" height="8" rx="3" fill="#ff9d2e"/>
+      <circle r="8" fill="#56646b"/>
+    </g>
+  </defs>
+
+  <g id="sun"><circle r="62" fill="#fff2b0" opacity=".5"/><circle r="42" fill="#ffd75e"/></g>
+  <g class="layer" data-tile="tile-clouds" data-speed=".06"></g>
+  <g class="layer" data-tile="tile-far" data-speed=".12"></g>
+  <g class="layer" data-tile="tile-near" data-speed=".3"></g>
+  <rect x="-4000" y="-52" width="8000" height="4000" fill="#93cf74"/>
+  <g class="layer" data-tile="tile-trees" data-speed=".62"></g>
+  <rect x="-4000" y="-18" width="8000" height="66" fill="#5d6a72"/>
+  <rect x="-4000" y="-18" width="8000" height="4" fill="#e9eef0"/>
+  <rect x="-4000" y="44" width="8000" height="4" fill="#e9eef0"/>
+  <g class="layer" data-tile="tile-road" data-speed="1"></g>
+  <g class="layer" data-tile="tile-front" data-speed="1.15"></g>
+
+  <g id="rider" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="3" rx="190" ry="8" fill="#263238" opacity=".3"/>
+
+    <!-- 远侧的曲柄和腿 -->
+    <g id="far-side">
+      <path class="crank" fill="none" stroke="#6d7a80" stroke-width="7"/>
+      <path class="leg" fill="none" stroke="#d9822b" stroke-width="11"/>
+      <rect class="pedal" x="-15" y="-4" width="30" height="8" rx="3" fill="#2d3438"/>
+      <path class="foot" d="M-9 -4Q4 -9 28 5Q30 9 24 9H-8Q-14 3 -9 -4Z" fill="#d9822b"/>
+    </g>
+
+    <g transform="translate(-115 -70)"><use href="#wheel" class="wheel"/></g>
+    <g transform="translate(115 -70)"><use href="#wheel" class="wheel"/></g>
+
+    <!-- 车架 -->
+    <path d="M-10 -86L-115 -79M-10 -58L-115 -61" stroke="#3b464b" stroke-width="3"/>
+    <g fill="none" stroke="#e5484d" stroke-width="9">
+      <path d="M-115 -70L-10 -72L-42 -152ZM-42 -150L80 -170M-10 -72L86 -148"/>
+      <path d="M78 -178L88 -145Q94 -110 115 -70"/>
+    </g>
+    <path d="M-42 -152L-47 -168M78 -178L73 -203L99 -207" fill="none" stroke="#56646b" stroke-width="7"/>
+    <path d="M-78 -171Q-48 -180 -16 -169" fill="none" stroke="#3a2a24" stroke-width="13"/>
+    <circle cx="-10" cy="-72" r="15" fill="#56646b"/><circle cx="-10" cy="-72" r="7" fill="#cfd8dc"/>
+
+    <!-- 近侧的曲柄和腿 -->
+    <g id="near-side">
+      <path class="crank" fill="none" stroke="#8d9aa0" stroke-width="7"/>
+      <path class="leg" fill="none" stroke="#f59b36" stroke-width="12"/>
+      <rect class="pedal" x="-15" y="-4" width="30" height="8" rx="3" fill="#2d3438"/>
+      <path class="foot" d="M-9 -4Q4 -9 28 5Q30 9 24 9H-8Q-14 3 -9 -4Z" fill="#f59b36"/>
+    </g>
+
+    <!-- 鹈鹕上半身 -->
+    <g id="body">
+      <path d="M-82 -222L-142 -205L-120 -196L-134 -180L-84 -184Z" fill="#dfe7ea" stroke="#dfe7ea" stroke-width="5"/>
+      <ellipse cx="-30" cy="-225" rx="78" ry="50" transform="rotate(-25 -30 -225)" fill="#fff"/>
+      <path d="M14 -248C74 -262 22 -308 56 -346" fill="none" stroke="#fff" stroke-width="36"/>
+      <path id="scarf" fill="#2f7fd1"/>
+      <path d="M17 -280Q36 -268 60 -276" fill="none" stroke="#3d93e8" stroke-width="13"/>
+
+      <g id="head">
+        <circle cx="62" cy="-350" r="28" fill="#fff"/>
+        <path d="M78 -342Q88 -276 132 -288Q172 -300 208 -330Z" fill="#ffc04d"/>
+        <path d="M104 -326Q112 -304 132 -302" fill="none" stroke="#eda32f" stroke-width="3"/>
+        <path d="M82 -362Q140 -356 210 -334Q216 -326 206 -325L80 -338Z" fill="#f78f2d"/>
+        <circle cx="73" cy="-355" r="8" fill="#ffe3a8"/><circle cx="75" cy="-355" r="4.8" fill="#222"/><circle cx="77" cy="-357" r="1.6" fill="#fff"/>
+        <ellipse cx="62" cy="-338" rx="7" ry="4" fill="#ffb3b3" opacity=".8"/>
+        <path d="M31 -364Q36 -396 66 -394Q92 -391 92 -367Q60 -376 31 -364Z" fill="#e5484d"/>
+        <path d="M50 -388Q45 -380 45 -371M69 -390Q69 -381 70 -373" fill="none" stroke="#fff" stroke-width="4"/>
+        <path d="M44 -367Q44 -335 56 -324" fill="none" stroke="#3b464b" stroke-width="3"/>
+      </g>
+
+      <!-- 翅膀握住车把 -->
+      <path d="M-36 -252Q24 -268 102 -216Q108 -206 98 -201Q62 -198 20 -196Q-36 -192 -56 -214Q-60 -240 -36 -252Z" fill="#e8eff2"/>
+      <path d="M-44 -215Q-10 -206 22 -210M-34 -229Q4 -220 42 -220" fill="none" stroke="#c3d0d6" stroke-width="4"/>
+      <path d="M78 -212Q100 -216 103 -206Q98 -198 74 -199Z" fill="#59666d"/>
+    </g>
+  </g>
+</svg>
+
+<button id="toggle" type="button">暂停</button>
+
+<script>
+(function () {
+  "use strict";
+  var TILE = 1200, WHEEL_R = 70, GEAR = 1.6, CRANK_LEN = 26, LEG = 74;
+  var CRANK = { x: -10, y: -72 }, HIP = { x: -36, y: -188 };
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  var scene = document.getElementById("scene");
+  var sun = document.getElementById("sun");
+  var body = document.getElementById("body");
+  var head = document.getElementById("head");
+  var scarf = document.getElementById("scarf");
+  var toggle = document.getElementById("toggle");
+  var wheels = Array.from(document.querySelectorAll(".wheel"));
+
+  var layers = Array.from(document.querySelectorAll(".layer")).map(function (el) {
+    for (var i = 0; i < 5; i++) {
+      var use = document.createElementNS(SVG_NS, "use");
+      use.setAttribute("href", "#" + el.dataset.tile);
+      use.setAttribute("x", -2400 + i * TILE);
+      el.appendChild(use);
+    }
+    return { el: el, speed: Number(el.dataset.speed) };
+  });
+
+  function side(id, phase) {
+    var root = document.getElementById(id);
+    return {
+      phase: phase,
+      crank: root.querySelector(".crank"),
+      leg: root.querySelector(".leg"),
+      pedal: root.querySelector(".pedal"),
+      foot: root.querySelector(".foot")
+    };
+  }
+  var sides = [side("near-side", 0), side("far-side", Math.PI)];
+
+  // 系统设置了“减少动态效果”时仍然播放，但放慢速度并去掉身体晃动
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var distance = 0, time = 0, last = null, playing = true;
+
+  function move(el, x, y) {
+    el.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")");
+  }
+
+  function drawSide(s, crankAngle, bob) {
+    var a = crankAngle + s.phase;
+    var px = CRANK.x + Math.cos(a) * CRANK_LEN;
+    var py = CRANK.y + Math.sin(a) * CRANK_LEN;
+    s.crank.setAttribute("d", "M" + CRANK.x + " " + CRANK.y + "L" + px + " " + py);
+    move(s.pedal, px, py);
+
+    // 已知髋部和脚踝位置，用两段等长的腿反推膝盖，膝盖朝前
+    var hx = HIP.x, hy = HIP.y + bob, ax = px - 5, ay = py - 13;
+    var dx = ax - hx, dy = ay - hy;
+    var d = Math.min(Math.hypot(dx, dy), LEG * 2);
+    var k = Math.atan2(dy, dx) - Math.acos(d / (2 * LEG));
+    var kx = hx + Math.cos(k) * LEG, ky = hy + Math.sin(k) * LEG;
+    s.leg.setAttribute("d", "M" + hx + " " + hy + "L" + kx + " " + ky + "L" + ax + " " + ay);
+    move(s.foot, ax, ay);
+  }
+
+  function draw() {
+    var calm = motionQuery.matches;
+    var wheelAngle = distance / WHEEL_R;
+    var crankAngle = wheelAngle / GEAR;
+    var bob = calm ? 0 : Math.sin(crankAngle * 2) * 2;
+
+    layers.forEach(function (l) { move(l.el, -((distance * l.speed) % TILE), 0); });
+    wheels.forEach(function (w) {
+      w.setAttribute("transform", "rotate(" + (wheelAngle * 180 / Math.PI % 360).toFixed(2) + ")");
+    });
+    sides.forEach(function (s) { drawSide(s, crankAngle, bob); });
+
+    move(body, 0, bob);
+    var nod = calm ? 0 : Math.sin(crankAngle * 2 + 0.8) * 2;
+    head.setAttribute("transform", "rotate(" + nod.toFixed(2) + " 56 -335)");
+
+    var f = calm ? 0 : Math.sin(time * 7) * 7, g = calm ? 0 : Math.cos(time * 7) * 8;
+    scarf.setAttribute("d",
+      "M24 -285Q-8 " + (-298 + f) + " -34 " + (-284 + g) +
+      "T-84 " + (-288 - f) + "L-80 " + (-268 - f) +
+      "Q-52 " + (-256 + g) + " -30 " + (-266 + g) + "T24 -271Z");
+  }
+
+  function resize() {
+    var ratio = window.innerWidth / Math.max(1, window.innerHeight);
+    // 保证任何屏幕比例下都能看到完整的鹈鹕和自行车
+    var w = Math.max(520, 520 * ratio), h = w / ratio;
+    var below = 94 + (h - 520) * 0.35;
+    scene.setAttribute("viewBox", [-w / 2, below - h, w, h].join(" "));
+    move(sun, -w / 2 + Math.max(80, w * 0.14), below - h + 85 + (h - 520) * 0.15);
+  }
+
+  function frame(now) {
+    if (!playing) return;
+    // 限制单帧时长，避免切回标签页时画面跳动
+    var dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05);
+    last = now;
+    time += dt;
+    distance += dt * (motionQuery.matches ? 90 : 300);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  toggle.addEventListener("click", function () {
+    playing = !playing;
+    toggle.textContent = playing ? "暂停" : "播放";
+    if (playing) {
+      last = null;
+      requestAnimationFrame(frame);
+    }
+  });
+  window.addEventListener("resize", resize);
+
+  resize();
+  draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
